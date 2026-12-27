@@ -20,7 +20,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:30;background:#fff;padding:10px}
 
 .top{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:clamp(14px,3vw,40px);padding:0 var(--gut);height:64px}
-.mark{font-size:30px;text-decoration:none;color:var(--oxide);padding-top:6px;font-weight:720}
+.mark{font-size:27px;text-decoration:none;color:var(--oxide);padding-top:6px;font-weight:720}
+.mark small{display:block;font-size:12.5px;font-stretch:100%;font-weight:500;letter-spacing:0;line-height:1.2;color:var(--ink);white-space:nowrap}
+.foot-mark [lang=ta]{font-family:'Anek Tamil','Tamil Sangam MN',Latha,sans-serif;font-size:.72em;font-weight:600;white-space:nowrap}
 .top nav{display:flex;gap:clamp(14px,2.4vw,32px);margin-left:auto}
 .top nav a{text-decoration:none;padding:13px 0 7px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
 .top nav a:hover,.top nav a[aria-current]{border-color:var(--turmeric)}

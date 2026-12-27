@@ -1,64 +1,64 @@
 {
  "room-living": [
   {
-   "id": "manjira",
+   "id": "chettinad",
    "x": 16.7,
    "y": 63.9
   },
   {
-   "id": "godavari",
+   "id": "thanjavur",
    "x": 52.1,
    "y": 63.5
   },
   {
-   "id": "bhima",
+   "id": "mamalla",
    "x": 53.4,
    "y": 76.4
   },
   {
-   "id": "penna",
+   "id": "kodai",
    "x": 90.9,
    "y": 69.7
   },
   {
-   "id": "sileru",
+   "id": "arunai",
    "x": 75.8,
    "y": 42.3
   },
   {
-   "id": "pranhita",
+   "id": "porunai",
    "x": 33.3,
    "y": 78.1
   }
  ],
  "room-living-tall": [
   {
-   "id": "manjira",
+   "id": "chettinad",
    "x": 28,
    "y": 58.1
   },
   {
-   "id": "godavari",
+   "id": "thanjavur",
    "x": 79.5,
    "y": 58
   },
   {
-   "id": "bhima",
+   "id": "mamalla",
    "x": 87.3,
    "y": 67.2
   },
   {
-   "id": "penna",
+   "id": "kodai",
    "x": 145.9,
    "y": 62.7
   },
   {
-   "id": "sileru",
+   "id": "arunai",
    "x": 114.4,
    "y": 43.4
   },
   {
-   "id": "pranhita",
+   "id": "porunai",
    "x": 57.4,
    "y": 68.3
   }
@@ -70,34 +70,34 @@
    "y": 55.8
   },
   {
-   "id": "musi",
+   "id": "vaigai",
    "x": 46,
    "y": 71.1
   },
   {
-   "id": "indravati",
+   "id": "madurai",
    "x": 29.3,
    "y": 54.2
   }
  ],
  "room-bedroom": [
   {
-   "id": "narmada",
+   "id": "kurinji",
    "x": 32.7,
    "y": 61.8
   },
   {
-   "id": "sabari",
+   "id": "sangam",
    "x": 81.7,
    "y": 34.2
   },
   {
-   "id": "tunga",
+   "id": "nilgiri",
    "x": 80.5,
    "y": 69.7
   },
   {
-   "id": "pranhita",
+   "id": "porunai",
    "x": 23.2,
    "y": 59.2
   }

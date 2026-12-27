@@ -64,7 +64,7 @@ document.addEventListener('click', e => {
   b.insertAdjacentHTML('afterend', `<a class="tip" href="#${p.id}" style="left:${left}px;${y > 45 ? `bottom:calc(${100 - y}% + 26px)` : `top:calc(${y}% + 26px)`}"><img src="${pic(p)}" alt=""><span><b>${esc(p.name)}</b>${money(p.price)}<br><u>See this piece</u></span></a>`);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $$('.tip').forEach(x => x.remove()); $('.pin[aria-expanded=true]')?.setAttribute('aria-expanded', false); } });
-const SETS = { dining: [['kaveri', 0, 1], ['musi', 1, 6], ['indravati', 1, 1]], bedroom: [['narmada', 0, 1], ['sabari', 0, 1], ['tunga', 1, 1], ['pranhita', 1, 1]] };
+const SETS = { dining: [['kaveri', 0, 1], ['vaigai', 1, 6], ['madurai', 1, 1]], bedroom: [['kurinji', 0, 1], ['sangam', 0, 1], ['nilgiri', 1, 1], ['porunai', 1, 1]] };
 for (const ul of $$('[data-list]')) {
   const S = SETS[ul.dataset.list];
   ul.innerHTML = S.map(([id, , n]) => `<li><a href="#${id}"><span>${esc(byId[id].name)}${n > 1 ? `, set of ${n}` : ''}</span><span>${money(byId[id].price * n)}</span></a></li>`).join('') + `<li class="total"><b>${money(S.reduce((t, [id, , n]) => t + byId[id].price * n, 0))}</b><button class="btn" type="button">Add the whole room</button></li>`;
@@ -72,8 +72,8 @@ for (const ul of $$('[data-list]')) {
 }
 
 /* ---------- bag ---------- */
-let bag = store.get('arugu-bag', []).filter(l => byId[l.id]?.finishes[l.f] && l.n > 0);
-const save = () => { store.set('arugu-bag', bag); $('#bag-count').textContent = bag.reduce((t, l) => t + l.n, 0); };
+let bag = store.get('thinnai-bag', []).filter(l => byId[l.id]?.finishes[l.f] && l.n > 0);
+const save = () => { store.set('thinnai-bag', bag); $('#bag-count').textContent = bag.reduce((t, l) => t + l.n, 0); };
 function add(id, f, n = 1, quiet) { const l = bag.find(x => x.id === id && x.f === f); l ? l.n += n : bag.push({ id, f, n }); save(); if (!quiet) toast('Added to your bag'); }
 const total = () => bag.reduce((t, l) => t + byId[l.id].price * l.n, 0);
 const summary = () => bag.map(l => `${l.n} × ${byId[l.id].name}, ${byId[l.id].finishes[l.f].name}: ${money(byId[l.id].price * l.n)}`).join('\n') + `\nTotal: ${money(total())}`;
@@ -96,7 +96,7 @@ let viewer = null;
 function showPiece(p) {
   const el = $('#view-piece'); let f = chosen[p.id] ?? 0, mode = 'photo';
   viewer?.dispose(); viewer = null;
-  const fit = store.get('arugu-fit', { door: 80, space: 240 });
+  const fit = store.get('thinnai-fit', { door: 80, space: 240 });
   const others = PIECES.filter(o => o.id !== p.id && o.room === p.room && o.kind !== p.kind).slice(0, 4);
   el.innerHTML = `<div class="piece"><div class="stage" style="--bg:${p.bg}"><img id="shot-main" src="${pic(p, f)}" alt="${esc(p.name)} in ${esc(p.finishes[f].name)}" style="view-transition-name:hero-piece"><div class="tabs" role="group" aria-label="View"><button type="button" data-m="photo" aria-pressed="true">Photo</button><button type="button" data-m="turn" aria-pressed="false">Turn in 3D</button><button type="button" data-m="size" aria-pressed="false">Sizes</button></div></div>
    <div class="buy"><p class="crumb"><a href="#shop">Back to all pieces</a></p><h1>${esc(p.name)}</h1><p class="price">${money(p.price)}</p><p>${esc(p.line)}</p>
@@ -106,7 +106,7 @@ function showPiece(p) {
     <form class="fit" onsubmit="return false"><h2>Will it fit?</h2><div class="pair"><label for="fit-door">Narrowest door, cm<input id="fit-door" type="number" inputmode="numeric" min="40" max="300" value="${+fit.door || 80}"></label><label for="fit-space">Width of your space, cm<input id="fit-space" type="number" inputmode="numeric" min="20" max="1000" value="${+fit.space || 240}"></label></div><ul id="fit-out" role="status"></ul></form></div>
    <section class="with"><h2>From the same room</h2><div class="grid">${others.map(o => card(o)).join('')}</div></section>`;
   const check = () => {
-    const door = +$('#fit-door').value, space = +$('#fit-space').value, least = Math.min(...p.size), gap = space - p.size[0]; store.set('arugu-fit', { door, space });
+    const door = +$('#fit-door').value, space = +$('#fit-space').value, least = Math.min(...p.size), gap = space - p.size[0]; store.set('thinnai-fit', { door, space });
     $('#fit-out').innerHTML = `<li class="${least + 3 <= door ? '' : 'no'}">${least + 3 <= door ? `Goes through the door. Its slimmest side is ${least} cm.` : `Too tight for the door. Its slimmest side is ${least} cm and we need 3 cm spare. Ask us about delivery in parts.`}</li><li class="${gap >= 0 ? '' : 'no'}">${gap >= 0 ? `Fits the space with ${gap} cm to spare.` : `${-gap} cm too wide for the space.`}</li>`;
   };
   $('.fit', el).addEventListener('input', check); check();
@@ -137,7 +137,7 @@ async function route() {
     if (h !== 'visit' || from === null) for (const v of ['home', 'piece', 'find']) $('#view-' + v).hidden = v !== view;
     if (p) showPiece(p); else if (h !== 'visit') { viewer?.dispose(); viewer = null; $('#view-piece').innerHTML = ''; }
     $$('.top nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    document.title = p ? `${p.name}, ${SHOP.name}` : 'Arugu furniture shop';
+    document.title = p ? `${p.name}, ${SHOP.name}` : 'Thinnai, demo furniture shop';
     if (view === 'home' && h !== 'home' || h === 'visit') document.getElementById(h)?.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
   };
   const same = from !== null && view === 'home' && !$('#view-home').hidden;
