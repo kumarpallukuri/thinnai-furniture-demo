@@ -1,0 +1,5 @@
+Third-party software in this site, all under the MIT licence.
+three.js, copyright three.js authors. https://github.com/mrdoob/three.js
+ONNX Runtime Web, copyright Microsoft Corporation. https://github.com/microsoft/onnxruntime
+TinyCLIP ViT-40M/32 image model, copyright Microsoft Corporation, converted by onnx-community. https://huggingface.co/onnx-community/TinyCLIP-ViT-40M-32-Text-19M-LAION400M-ONNX
+Anek Latin, by Ek Type, is loaded from Google Fonts under the SIL Open Font License.
