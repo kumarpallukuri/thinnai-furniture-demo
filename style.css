@@ -81,6 +81,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .room-text .total{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .room.flip .btn{background:var(--turmeric);border-color:var(--turmeric);color:var(--ink)}
 
+.scene.own img{aspect-ratio:3/2;object-fit:cover}.collage{display:grid;grid-template-columns:1fr 1fr}.room .collage img{aspect-ratio:3/2;object-fit:cover}.collage img:only-child,.collage img:nth-child(3):last-child{grid-column:1/-1}
+
 .steps{padding:clamp(40px,5vw,72px) var(--gut)}
 .steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;counter-reset:s}
 .steps li{counter-increment:s;border-top:4px solid var(--oxide);padding:16px 24px 0 0}
@@ -89,7 +91,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 footer{background:var(--deep);color:#fff;padding:clamp(36px,5vw,64px) var(--gut) 28px}
 .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px clamp(24px,6vw,96px)}.foot p{max-width:44ch}
 .foot h2{font-size:20px;font-stretch:100%;margin-bottom:6px}.foot-mark{font-size:44px;margin-bottom:8px}
-footer .small{color:#eccfc9;margin-top:36px;max-width:90ch}
+footer .small{color:#eccfc9;margin-top:36px;max-width:90ch}footer .small+.small{margin-top:8px;color:var(--turmeric)}
 
 /* product */
 .piece{display:grid;grid-template-columns:1.45fr 1fr}
@@ -100,6 +102,7 @@ footer .small{color:#eccfc9;margin-top:36px;max-width:90ch}
 .tabs button{border:0;background:none;min-height:46px;padding:1px 18px 0;cursor:pointer;font-weight:560}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .dim{position:absolute;z-index:3;transform:translate(-50%,-50%);background:#fff;padding:5px 9px 1px;border-radius:3px;font-weight:620;font-size:15px;white-space:nowrap;pointer-events:none}
 .stage .wait{position:absolute;right:16px;bottom:24px;z-index:3;background:#fff;padding:6px 12px 2px;border-radius:3px;font-size:15px}
+.stale{position:absolute;left:16px;top:16px;z-index:4;max-width:min(400px,calc(100% - 32px));background:var(--turmeric);padding:9px 14px 6px;border-radius:4px;font-size:15px;line-height:1.35;font-weight:500}
 .buy{padding:clamp(24px,3vw,48px) var(--gut) 40px clamp(20px,3vw,48px)}
 .crumb{font-size:15px;margin-bottom:18px}.buy .price{font-size:26px;font-weight:560;margin:8px 0 10px}
 .finish{margin:22px 0}.finish legend{font-size:15px;color:var(--soft);margin-bottom:6px}

@@ -1,4 +1,5 @@
 import { PIECES, SHOP, WOODS } from './catalogue.js';
+import { sets, pic, resized, anyEdits, raw } from './edits.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -6,7 +7,6 @@ export const money = n => new Intl.NumberFormat(SHOP.locale, { style: 'currency'
 export const byId = Object.fromEntries(PIECES.map(p => [p.id, p]));
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pic = (p, f = 0) => `img/${p.id}-${f}.webp`;
 const cm = p => `${p.size[0]} × ${p.size[1]} × ${p.size[2]} cm`;
 let toastT; export function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
 
@@ -31,7 +31,7 @@ $('#f-room').innerHTML = ['', ...uniq(PIECES.map(p => p.room))].map(r => `<butto
 $('#f-kind').innerHTML = '<option value="">Any type</option>' + uniq(PIECES.map(p => p.kind)).map(k => `<option>${k}</option>`).join('');
 $('#f-wood').innerHTML = '<option value="">Any wood</option>' + Object.entries(WOODS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
 function list() {
-  let L = PIECES.filter(p => (!F.room || p.room === F.room) && (!F.kind || p.kind === F.kind) && (!F.wood || p.finishes.some(f => f.wood === F.wood)) && p.size[0] <= F.width);
+  let L = PIECES.filter(p => (!F.room || p.room === F.room) && (!F.kind || p.kind === F.kind) && (!F.wood || p.finishes.some(f => f.wood === F.wood)) && (F.width >= 220 || p.size[0] <= F.width));
   const S = { up: (a, b) => a.price - b.price, down: (a, b) => b.price - a.price, width: (a, b) => a.size[0] - b.size[0] }[F.sort]; if (S) L = [...L].sort(S);
   $('#count').textContent = `${L.length} of ${PIECES.length}`;
   $('#f-width-out').textContent = F.width >= 220 ? 'any width' : `${F.width} cm`;
@@ -45,14 +45,19 @@ $('#grid').addEventListener('click', e => { if (e.target.id !== 'clear') return;
 list();
 
 /* ---------- rooms you can shop from ---------- */
+$('#rooms').innerHTML = sets.filter(S => S.items.length).map((S, i) => `<article class="room${i % 2 ? ' flip' : ''}" data-set="${esc(S.id)}">${S.photo ? `<div class="scene own"><img src="${S.photo}" loading="lazy" alt="${esc(S.title)}"></div>`
+  : S.room ? `<div class="scene" data-room="${S.room}"><img src="img/room-${S.room}.webp" width="1500" height="1000" loading="lazy" alt="${esc(S.alt)}"></div>`
+  : `<div class="scene collage">${S.items.slice(0, 4).map(([id, f]) => `<img src="${pic(byId[id], f)}" style="background:${byId[id].bg}" loading="lazy" alt="${esc(byId[id].name)}">`).join('')}</div>`}
+  <div class="room-text"><h2>${esc(S.title)}</h2><ul data-list="${esc(S.id)}"></ul></div></article>`).join('');
 const spots = await fetch('img/spots.json').then(r => r.json()).catch(() => ({}));
 const narrow = matchMedia('(max-width:860px)');
 function pins() {
   $$('.pin,.tip').forEach(x => x.remove());
   for (const s of $$('.scene')) {
-    const key = 'room-' + s.dataset.room + (s.dataset.room === 'living' && narrow.matches ? '-tall' : ''), host = $('picture', s) || s;
+    const key = 'room-' + s.dataset.room + (s.dataset.room === 'living' && narrow.matches ? '-tall' : ''), host = $('picture', s) || s, only = sets.find(S => S.room === s.dataset.room)?.items.map(i => i[0]);
+    if (!s.dataset.room) continue;
     if (host !== s) host.style.display = 'block', host.style.position = narrow.matches ? '' : 'relative';
-    for (const t of spots[key] || []) if (t.x > 3 && t.x < 97 && byId[t.id]) host.insertAdjacentHTML('beforeend', `<button class="pin" type="button" data-id="${t.id}" style="left:${t.x}%;top:${t.y}%" aria-expanded="false" aria-label="${esc(byId[t.id].name)}, ${money(byId[t.id].price)}"></button>`);
+    for (const t of spots[key] || []) if (t.x > 3 && t.x < 97 && byId[t.id] && (!only || only.includes(t.id))) host.insertAdjacentHTML('beforeend', `<button class="pin" type="button" data-id="${t.id}" style="left:${t.x}%;top:${t.y}%" aria-expanded="false" aria-label="${esc(byId[t.id].name)}, ${money(byId[t.id].price)}"></button>`);
   }
 }
 pins(); narrow.addEventListener('change', pins);
@@ -64,9 +69,8 @@ document.addEventListener('click', e => {
   b.insertAdjacentHTML('afterend', `<a class="tip" href="#${p.id}" style="left:${left}px;${y > 45 ? `bottom:calc(${100 - y}% + 26px)` : `top:calc(${y}% + 26px)`}"><img src="${pic(p)}" alt=""><span><b>${esc(p.name)}</b>${money(p.price)}<br><u>See this piece</u></span></a>`);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $$('.tip').forEach(x => x.remove()); $('.pin[aria-expanded=true]')?.setAttribute('aria-expanded', false); } });
-const SETS = { dining: [['kaveri', 0, 1], ['vaigai', 1, 6], ['madurai', 1, 1]], bedroom: [['kurinji', 0, 1], ['sangam', 0, 1], ['nilgiri', 1, 1], ['porunai', 1, 1]] };
 for (const ul of $$('[data-list]')) {
-  const S = SETS[ul.dataset.list];
+  const S = sets.find(x => x.id === ul.dataset.list).items;
   ul.innerHTML = S.map(([id, , n]) => `<li><a href="#${id}"><span>${esc(byId[id].name)}${n > 1 ? `, set of ${n}` : ''}</span><span>${money(byId[id].price * n)}</span></a></li>`).join('') + `<li class="total"><b>${money(S.reduce((t, [id, , n]) => t + byId[id].price * n, 0))}</b><button class="btn" type="button">Add the whole room</button></li>`;
   $('button', ul).onclick = () => { S.forEach(([id, f, n]) => add(id, f, n, true)); toast('Room added to your bag'); };
 }
@@ -113,14 +117,15 @@ function showPiece(p) {
   const stage = $('.stage', el), img = $('#shot-main', el);
   async function setMode(m) {
     mode = m; $$('.tabs button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
-    if (m === 'photo') { viewer?.show(false); img.hidden = false; return; }
+    if (m === 'photo') { $('.stale', stage)?.remove(); viewer?.show(false); img.hidden = false; return; }
     if (!viewer) {
       stage.insertAdjacentHTML('beforeend', '<p class="wait" role="status">Setting up the 3D view</p>');
-      try { const { mount } = await import('./viewer.js'); await new Promise(r => setTimeout(r, 30)); if (!stage.isConnected) return; viewer = mount(stage, p, f, calm); }
+      try { const { mount } = await import('./viewer.js'); await new Promise(r => setTimeout(r, 30)); if (!stage.isConnected) return; viewer = mount(stage, { ...p, size: p.modelSize }, f, calm); }
       catch (err) { console.error(err); $('.wait', stage).textContent = 'This browser cannot show 3D. The photos show every finish.'; return; }
       $('.wait', stage)?.remove();
     }
-    if (mode === 'photo') return; img.hidden = true; viewer.show(true); viewer.sizes(mode === 'size');
+    if (mode === 'photo') return; img.hidden = true; viewer.show(true); viewer.sizes(mode === 'size'); $('.stale', stage)?.remove();
+    if (resized(p)) stage.insertAdjacentHTML('beforeend', `<p class="stale">The size is now ${cm(p)}. This 3D model still shows ${cm({ size: p.modelSize })} until an artist updates it.</p>`);
   }
   $('.tabs', el).onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); };
   $('.finish', el).onclick = e => { const b = e.target.closest('button'); if (!b) return; f = chosen[p.id] = +b.dataset.f; $$('.finish button', el).forEach(x => x.setAttribute('aria-pressed', x === b)); img.src = pic(p, f); img.alt = `${p.name} in ${p.finishes[f].name}`; viewer?.finish(f); };
@@ -154,3 +159,8 @@ addEventListener('hashchange', route); route();
 /* a photo dropped on the home page goes straight to the finder */
 $('#file-home').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; location.hash = 'find'; (await openFind()).take(f); e.target.value = ''; });
 for (const d of $$('.drop')) { for (const t of ['dragenter', 'dragover']) d.addEventListener(t, () => d.classList.add('over')); for (const t of ['dragleave', 'drop']) d.addEventListener(t, () => d.classList.remove('over')); }
+
+/* sample edits from admin.html: follow them live, and say when they are on */
+$('#edits-on').hidden = !anyEdits();
+const seen = raw(), fresh = () => { if (raw() !== seen) location.reload(); };
+addEventListener('storage', fresh); addEventListener('pageshow', e => { if (e.persisted) fresh(); });

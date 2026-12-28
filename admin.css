@@ -1,0 +1,35 @@
+/* Sample admin. Shares style.css with the shop. */
+.note{background:var(--turmeric);padding:11px var(--gut) 8px;font-weight:500}
+#admin{display:grid;grid-template-columns:minmax(270px,1fr) 2.4fr;align-items:start}
+.side{padding:28px 20px 60px var(--gut);border-right:1px solid var(--line);min-height:calc(100vh - 110px)}
+.side h1{font-size:30px;margin-bottom:14px}.side .btn{width:100%;margin-bottom:14px}
+.side li a{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:8px;border-radius:4px;text-decoration:none;line-height:1.25}
+.side li a:hover{background:#f3ece8}.side li a[aria-current]{background:var(--ink);color:#fff}
+.side img{width:52px;height:52px;object-fit:cover;border-radius:3px}.side b{display:block;font-weight:600}
+.side small{font-size:14.5px;color:var(--soft)}.side [aria-current] small{color:#e6dad5}
+.edit{padding:28px var(--gut) 80px clamp(20px,3.4vw,56px);max-width:980px}
+.edit>header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:24px}.edit>header h2{font-size:32px}
+.edit section{border-top:1px solid var(--line);padding:22px 0 26px}.edit h3{font-size:21px;font-weight:620;line-height:1.2;margin:0 0 4px}
+.edit section>p{color:var(--soft);max-width:66ch}
+.back{display:none}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}.fields .two{grid-column:span 2}
+.edit label{display:block;font-size:15px}
+.edit input:not([type=file]),.edit select{display:block;width:100%;height:48px;border:1.5px solid var(--ink);background:#fff;padding:3px 12px 0;font-size:17px;border-radius:4px}
+.edit [aria-invalid=true]{border-color:#b3261e;box-shadow:inset 0 0 0 1.5px #b3261e}.err{color:#a01f17;font-size:15px;font-weight:560;margin-top:10px;min-height:1.5em}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.photos img,.setpic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}.setpic{aspect-ratio:3/2;max-width:520px;margin-top:14px}
+.photos b{display:block;margin:9px 0 6px;font-weight:600;line-height:1.25}
+.up{position:relative;display:inline-flex!important;align-items:center;justify-content:center;min-height:46px;padding:1px 16px 0;border:1.5px solid var(--ink);border-radius:4px;font-size:16px!important;font-weight:560;cursor:pointer}
+.up:hover{background:var(--ink);color:#fff}.up:focus-within{outline:3px solid var(--ink);outline-offset:3px}.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.plain{border:0;background:none;text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:0 6px;cursor:pointer;font-size:16px}
+.model{margin-top:12px;padding:14px 18px 11px;border-radius:4px;background:#dfe9e2;max-width:66ch}.model.old{background:#fbe2ad}.model b{display:block;font-weight:620}
+.items li{display:grid;grid-template-columns:52px 1.5fr 1.3fr 92px 44px;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.items{margin-top:14px}
+.items img{width:52px;height:48px;object-fit:cover;border-radius:3px}.items .x{width:44px;height:48px;border:0;background:none;font-size:24px;cursor:pointer;border-radius:4px}.items .x:hover{background:#f3ece8}
+.edit .sum2{color:var(--ink);max-width:none;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;font-size:22px;font-weight:620;margin:4px 0 12px}
+@media(max-width:860px){
+ #admin{grid-template-columns:minmax(0,1fr)}.side{border:0;padding-right:var(--gut);min-height:0}
+ #admin.open .side{display:none}#admin:not(.open) .edit{display:none}
+ .back{display:inline-block;margin-bottom:12px}.edit{padding:20px var(--gut) 60px}
+ .photos{grid-template-columns:1fr 1fr}.items li{grid-template-columns:52px 1fr 76px 44px}.items li label:nth-of-type(2){grid-column:2/-1;grid-row:2}
+}
+@media(max-width:440px){.fields{gap:12px 10px}.fields .two{grid-column:1/-1}.fields .one{grid-column:1/-1}}
